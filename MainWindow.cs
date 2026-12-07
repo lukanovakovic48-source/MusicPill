@@ -150,6 +150,22 @@ namespace MusicPillWidget
             return brush;
         }
 
+        private static Color ParseAccentColor(string value)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    var color = (Color)ColorConverter.ConvertFromString(value);
+                    return color;
+                }
+            }
+            catch
+            {
+            }
+            return Color.FromRgb(13, 13, 19);
+        }
+
         private void OnStoreChanged(object sender, EventArgs e)
         {
             ApplySettings(true);
@@ -544,7 +560,9 @@ namespace MusicPillWidget
             {
                 Topmost = _settings.AlwaysOnTop;
                 byte alpha = (byte)Math.Max(90, Math.Min(255, _settings.Opacity * 255));
-                _pillBrush.Color = Color.FromArgb(alpha, 13, 13, 19);
+                Color accent = ParseAccentColor(_settings.AccentColor);
+                _pillBrush.Color = Color.FromArgb(alpha, accent.R, accent.G, accent.B);
+                _artworkBackground.Opacity = _settings.BackdropOpacity;
                 if (_lockMenuItem != null)
                 {
                     _lockMenuItem.IsChecked = _settings.PositionLocked;

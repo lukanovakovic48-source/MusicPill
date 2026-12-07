@@ -29,6 +29,13 @@ namespace MusicPillWidget
             AlwaysOnTop = false;
             PositionLocked = false;
             LaunchAtStartup = false;
+            AccentColor = "#0D0D13";
+            BackdropOpacity = 0.3;
+            HasSettingsWindowPosition = false;
+            SettingsWindowLeft = 0;
+            SettingsWindowTop = 0;
+            SettingsWindowWidth = 460;
+            SettingsWindowHeight = 680;
         }
 
         public double Width { get; set; }
@@ -50,6 +57,13 @@ namespace MusicPillWidget
         public bool AlwaysOnTop { get; set; }
         public bool PositionLocked { get; set; }
         public bool LaunchAtStartup { get; set; }
+        public string AccentColor { get; set; }
+        public double BackdropOpacity { get; set; }
+        public bool HasSettingsWindowPosition { get; set; }
+        public double SettingsWindowLeft { get; set; }
+        public double SettingsWindowTop { get; set; }
+        public double SettingsWindowWidth { get; set; }
+        public double SettingsWindowHeight { get; set; }
     }
 
     public class SettingsStore
@@ -126,6 +140,13 @@ namespace MusicPillWidget
             settings.ContentOffsetX = Clamp(settings.ContentOffsetX, -15, 35, 0.0);
             settings.FontScale = Clamp(settings.FontScale, 0.8, 1.4, 1.4);
             settings.PillRoundness = Clamp(settings.PillRoundness, 0.0, 1.0, 1.0);
+            if (string.IsNullOrWhiteSpace(settings.AccentColor))
+            {
+                settings.AccentColor = "#0D0D13";
+            }
+            settings.BackdropOpacity = Clamp(settings.BackdropOpacity, 0.05, 0.6, 0.3);
+            settings.SettingsWindowWidth = Clamp(settings.SettingsWindowWidth, 380, 900, 460);
+            settings.SettingsWindowHeight = Clamp(settings.SettingsWindowHeight, 480, 1400, 680);
             return new SettingsStore(settings);
         }
 
