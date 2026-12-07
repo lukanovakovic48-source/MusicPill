@@ -210,8 +210,6 @@ namespace MusicPillWidget
             };
             _pill.MouseLeftButtonDown += OnPillMouseLeftButtonDown;
             _pill.LostMouseCapture += OnMouseCaptureLost;
-            _pill.MouseEnter += OnPillMouseEnter;
-            _pill.MouseLeave += OnPillMouseLeave;
             BuildContextMenu();
             root.Children.Add(_pill);
 
@@ -870,10 +868,10 @@ namespace MusicPillWidget
         {
             bool show = _hasMedia && _settings.ShowControls;
             _controlsPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-            if (!show)
+            if (show)
             {
-                _controlsPanel.Opacity = 0;
-                _controlsPanel.IsHitTestVisible = false;
+                _controlsPanel.Opacity = 1;
+                _controlsPanel.IsHitTestVisible = true;
             }
         }
 
@@ -899,26 +897,6 @@ namespace MusicPillWidget
             _dragStartTop = Top;
             _pill.CaptureMouse();
             e.Handled = true;
-        }
-
-        private void OnPillMouseEnter(object sender, MouseEventArgs e)
-        {
-            if (!_hasMedia || !_settings.ShowControls)
-            {
-                return;
-            }
-            _controlsPanel.IsHitTestVisible = true;
-            AnimateOpacity(_controlsPanel, 1, 140);
-        }
-
-        private void OnPillMouseLeave(object sender, MouseEventArgs e)
-        {
-            if (_controlsPanel == null)
-            {
-                return;
-            }
-            _controlsPanel.IsHitTestVisible = false;
-            AnimateOpacity(_controlsPanel, 0, 140);
         }
 
         private void OnMouseMove(object sender, MouseEventArgs e)
