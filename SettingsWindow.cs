@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Markup;
 using System.Windows.Media;
 
 namespace MusicPillWidget
@@ -34,7 +35,50 @@ namespace MusicPillWidget
         private Slider _heightSlider;
         private WrapPanel _swatchPanel;
         private readonly List<Border> _swatches = new List<Border>();
+        private readonly Dictionary<string, Style> _sliderStyles = new Dictionary<string, Style>();
+        private Color _sectionAccent = SizeAccent;
         private bool _isSyncing;
+
+        private const string SliderStyleXaml = @"<Style xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='{x:Type Slider}'>
+  <Setter Property='Template'>
+    <Setter.Value>
+      <ControlTemplate TargetType='{x:Type Slider}'>
+        <Grid VerticalAlignment='Center'>
+          <Border Height='6' CornerRadius='3' Background='#33FFFFFF' VerticalAlignment='Center'/>
+          <Track x:Name='PART_Track' VerticalAlignment='Center'>
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Command='Slider.DecreaseLarge' Focusable='False' IsTabStop='False'>
+                <RepeatButton.Template>
+                  <ControlTemplate TargetType='{x:Type RepeatButton}'>
+                    <Border Height='6' CornerRadius='3' Background='{0}' VerticalAlignment='Center' Margin='0,0,7,0'/>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Command='Slider.IncreaseLarge' Focusable='False' IsTabStop='False'>
+                <RepeatButton.Template>
+                  <ControlTemplate TargetType='{x:Type RepeatButton}'>
+                    <Border Background='Transparent'/>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.IncreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb>
+                <Thumb.Template>
+                  <ControlTemplate TargetType='{x:Type Thumb}'>
+                    <Ellipse Width='15' Height='15' Fill='{0}' Stroke='White' StrokeThickness='1.5'/>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter.Value>
+  </Setter>
+</Style>";
 
         public SettingsWindow(SettingsStore store, MainWindow owner)
         {
@@ -257,7 +301,7 @@ namespace MusicPillWidget
             _store.NotifyChanged();
         }
 
-        private static TextBlock EmojiIcon(string emoji, double size = 14)
+        private static TextBlock EmojiIcon(string emoji, double size = 15)
         {
             return new TextBlock
             {
@@ -321,6 +365,7 @@ namespace MusicPillWidget
 
         private StackPanel AddSection(StackPanel panel, string icon, string title, Color accent)
         {
+            _sectionAccent = accent;
             var card = new Border
             {
                 Background = new SolidColorBrush(CardBackground),
@@ -370,7 +415,8 @@ namespace MusicPillWidget
             {
                 Text = value.ToString(format),
                 FontSize = 12,
-                Foreground = new SolidColorBrush(CaptionForeground),
+                FontWeight = FontWeights.SemiBold,
+                Foreground = new SolidColorBrush(_sectionAccent),
                 HorizontalAlignment = HorizontalAlignment.Right,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -392,8 +438,21 @@ namespace MusicPillWidget
                 valueText.Text = slider.Value.ToString(format);
                 onChanged(slider.Value);
             };
+            ApplySliderAccent(slider, _sectionAccent);
             panel.Children.Add(slider);
             return slider;
+        }
+
+        private void ApplySliderAccent(Slider slider, Color accent)
+        {
+            string key = string.Format("#{0:X2}{1:X2}{2:X2}", accent.R, accent.G, accent.B);
+            Style style;
+            if (!_sliderStyles.TryGetValue(key, out style))
+            {
+                style = (Style)XamlReader.Parse(string.Format(SliderStyleXaml, key));
+                _sliderStyles[key] = style;
+            }
+            slider.Style = style;
         }
 
         private void AddCheck(StackPanel panel, string icon, string label, string description, bool value, Action<bool> onChanged)
