@@ -412,7 +412,7 @@ namespace MusicPillWidget
             _controlsPanel = new Grid
             {
                 Width = 116,
-                Margin = new Thickness(4, 20, 6, 0),
+                Margin = new Thickness(4, 0, 6, 0),
                 Opacity = 0,
                 IsHitTestVisible = false,
                 Background = Brushes.Transparent,
@@ -437,6 +437,8 @@ namespace MusicPillWidget
             _controlsPanel.Children.Add(controlsHost);
             _expandedPanel.Children.Add(_controlsPanel);
             Grid.SetColumn(_controlsPanel, 2);
+            _infoGrid.SizeChanged += (sender, args) => PositionControlsUnderTitle();
+            _titleViewport.SizeChanged += (sender, args) => PositionControlsUnderTitle();
 
             _contentGrid.Children.Add(_expandedPanel);
         }
@@ -850,6 +852,18 @@ namespace MusicPillWidget
             _collapsedPanel.Visibility = expanded ? Visibility.Collapsed : Visibility.Visible;
             _artworkBackgroundHost.Visibility = expanded && _settings.BlurredBackground ? Visibility.Visible : Visibility.Collapsed;
             UpdateControlsVisibility();
+        }
+
+        private void PositionControlsUnderTitle()
+        {
+            if (_controlsPanel == null || _infoGrid == null || _titleViewport == null
+                || _infoGrid.ActualHeight <= 0 || _expandedPanel.ActualHeight <= 0)
+            {
+                return;
+            }
+            var topLeft = _infoGrid.TransformToAncestor(_expandedPanel).Transform(new Point(0, 0));
+            double y = topLeft.Y + _titleViewport.ActualHeight + 4;
+            _controlsPanel.Margin = new Thickness(4, Math.Max(0, y), 6, 0);
         }
 
         private void UpdateControlsVisibility()
