@@ -60,7 +60,6 @@ namespace MusicPillWidget
         private Grid _artworkHost;
         private TextBlock _titleText;
         private PillTextBlock _artistText;
-        private TextBlock _statusText;
         private TextBlock _timeText;
         private TextBlock _marqueeRepeatText;
         private StackPanel _marqueeTrack;
@@ -365,19 +364,10 @@ namespace MusicPillWidget
                 Height = 6,
                 CornerRadius = new CornerRadius(3),
                 Background = PausedDotBrush,
-                Margin = new Thickness(0, 0, 5, 0),
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            _statusText = new TextBlock
-            {
-                FontSize = 10,
-                Foreground = CreateFrozenBrush(Color.FromArgb(150, 255, 255, 255)),
-                Text = "Paused",
+                Margin = new Thickness(0, 0, 2, 0),
                 VerticalAlignment = VerticalAlignment.Center
             };
             statusRow.Children.Add(_statusDot);
-            statusRow.Children.Add(_statusText);
-
             _timeText = new TextBlock
             {
                 FontSize = 10,
@@ -1173,7 +1163,6 @@ namespace MusicPillWidget
             double fontScale = _settings.FontScale;
             _titleText.FontSize = Math.Max(10, _pill.ActualHeight * 0.15 * fontScale);
             _artistText.FontSize = Math.Max(9, _pill.ActualHeight * 0.115 * fontScale);
-            _statusText.FontSize = Math.Max(8, 10 * fontScale);
             _timeText.FontSize = Math.Max(8, 10 * fontScale);
             _artistText.RefreshMaxLines();
             UpdateMarquee();
@@ -1308,7 +1297,6 @@ namespace MusicPillWidget
                 artist = string.IsNullOrWhiteSpace(snapshot.AlbumTitle) ? snapshot.AppId : snapshot.AlbumTitle;
             }
             _artistText.Text = artist ?? string.Empty;
-            _statusText.Text = snapshot.IsPlaying ? "Playing" : "Paused";
             _statusDot.Background = snapshot.IsPlaying ? PlayingDotBrush : PausedDotBrush;
             SetPlayPauseIcon(snapshot.IsPlaying);
             SetButtonState(_previousButton, snapshot.CanPrevious);
