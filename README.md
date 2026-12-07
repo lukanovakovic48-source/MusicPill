@@ -5,6 +5,7 @@ A small floating music widget for Windows. Music Pill reads playback information
 ## Features
 
 - Album artwork, track title, artist, and playback status
+- Blurred album-artwork backdrop clipped to the pill's rounded shape
 - Elapsed and total track time when the media session provides timeline data
 - Play/pause, previous, and next controls when supported by the player
 - Automatic scrolling for long track titles
