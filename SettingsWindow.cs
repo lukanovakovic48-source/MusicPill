@@ -50,7 +50,7 @@ namespace MusicPillWidget
               <RepeatButton Command='Slider.DecreaseLarge' Focusable='False' IsTabStop='False'>
                 <RepeatButton.Template>
                   <ControlTemplate TargetType='{x:Type RepeatButton}'>
-                    <Border Height='6' CornerRadius='3' Background='{0}' VerticalAlignment='Center' Margin='0,0,7,0'/>
+                    <Border Height='6' CornerRadius='3' Background='@ACCENT@' VerticalAlignment='Center' Margin='0,0,7,0'/>
                   </ControlTemplate>
                 </RepeatButton.Template>
               </RepeatButton>
@@ -68,7 +68,7 @@ namespace MusicPillWidget
               <Thumb>
                 <Thumb.Template>
                   <ControlTemplate TargetType='{x:Type Thumb}'>
-                    <Ellipse Width='15' Height='15' Fill='{0}' Stroke='White' StrokeThickness='1.5'/>
+                    <Ellipse Width='15' Height='15' Fill='@ACCENT@' Stroke='White' StrokeThickness='1.5'/>
                   </ControlTemplate>
                 </Thumb.Template>
               </Thumb>
@@ -449,7 +449,7 @@ namespace MusicPillWidget
             Style style;
             if (!_sliderStyles.TryGetValue(key, out style))
             {
-                style = (Style)XamlReader.Parse(string.Format(SliderStyleXaml, key));
+                style = (Style)XamlReader.Parse(SliderStyleXaml.Replace("@ACCENT@", key));
                 _sliderStyles[key] = style;
             }
             slider.Style = style;
