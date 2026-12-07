@@ -58,12 +58,11 @@ namespace MusicPillWidget
         private Image _artworkBackground;
         private TextBlock _artworkPlaceholder;
         private Grid _artworkHost;
-        private TextBlock _titleText;
+        private PillTextBlock _titleText;
         private PillTextBlock _artistText;
         private TextBlock _statusText;
         private TextBlock _timeText;
         private TextBlock _marqueeRepeatText;
-        private StackPanel _marqueeTrack;
         private ScrollViewer _titleViewport;
         private double _marqueeEndOffset;
         private MediaSnapshot _snapshot;
@@ -319,13 +318,14 @@ namespace MusicPillWidget
             info.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             info.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-            _titleText = new TextBlock
+            _titleText = new PillTextBlock
             {
                 FontSize = 14,
                 FontWeight = FontWeights.SemiBold,
                 Foreground = Brushes.White,
-                TextTrimming = TextTrimming.None,
-                TextWrapping = TextWrapping.NoWrap,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                TextWrapping = TextWrapping.Wrap,
+                MaxLines = 2,
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -340,9 +340,6 @@ namespace MusicPillWidget
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(MarqueeGap, 0, 0, 0)
             };
-            _marqueeTrack = new StackPanel { Orientation = Orientation.Horizontal };
-            _marqueeTrack.Children.Add(_titleText);
-            _marqueeTrack.Children.Add(_marqueeRepeatText);
             _artistText = new PillTextBlock
             {
                 FontSize = 11,
@@ -389,7 +386,7 @@ namespace MusicPillWidget
 
             _titleViewport = new ScrollViewer
             {
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 CanContentScroll = false,
                 ClipToBounds = true,
@@ -397,7 +394,7 @@ namespace MusicPillWidget
                 Focusable = false
             };
             _titleViewport.SizeChanged += (sender, args) => UpdateMarquee();
-            _titleViewport.Content = _marqueeTrack;
+            _titleViewport.Content = _titleText;
 
             info.Children.Add(_titleViewport);
             Grid.SetRow(_titleViewport, 0);
@@ -1176,6 +1173,8 @@ namespace MusicPillWidget
             UpdateArtworkClip();
             _artworkPlaceholder.FontSize = Math.Max(14, artwork * 0.42);
             _artistText.MaxLines = _pill.ActualHeight >= 82 ? 2 : 1;
+            _titleText.MaxLines = _pill.ActualHeight >= 82 ? 2 : 1;
+            _titleText.TextWrapping = _titleText.MaxLines > 1 ? TextWrapping.Wrap : TextWrapping.NoWrap;
             double controlsWidth = Math.Max(108, Math.Min(160, _pill.ActualHeight * 1.45));
             _controlsPanel.Width = controlsWidth;
             double fontScale = _settings.FontScale;
@@ -1184,6 +1183,7 @@ namespace MusicPillWidget
             _statusText.FontSize = Math.Max(8, 10 * fontScale);
             _timeText.FontSize = Math.Max(8, 10 * fontScale);
             _artistText.RefreshMaxLines();
+            _titleText.RefreshMaxLines();
             UpdateMarquee();
         }
 
