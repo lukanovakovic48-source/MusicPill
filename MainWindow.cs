@@ -342,7 +342,7 @@ namespace MusicPillWidget
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(MarqueeGap, 0, 0, 0)
             };
-            _marqueeTrack = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+            _marqueeTrack = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left };
             _marqueeTrack.Children.Add(_titleText);
             _marqueeTrack.Children.Add(_marqueeRepeatText);
             _artistText = new PillTextBlock
