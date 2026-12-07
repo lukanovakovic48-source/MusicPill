@@ -64,6 +64,7 @@ namespace MusicPillWidget
         private TextBlock _timeText;
         private TextBlock _marqueeRepeatText;
         private StackPanel _marqueeTrack;
+        private Grid _titleAlignHost;
         private ScrollViewer _titleViewport;
         private double _marqueeEndOffset;
         private MediaSnapshot _snapshot;
@@ -340,7 +341,7 @@ namespace MusicPillWidget
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(MarqueeGap, 0, 0, 0)
             };
-            _marqueeTrack = new StackPanel { Orientation = Orientation.Horizontal };
+            _marqueeTrack = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
             _marqueeTrack.Children.Add(_titleText);
             _marqueeTrack.Children.Add(_marqueeRepeatText);
             _artistText = new PillTextBlock
@@ -387,6 +388,9 @@ namespace MusicPillWidget
             };
             statusRow.Children.Add(_timeText);
 
+            _titleAlignHost = new Grid();
+            _titleAlignHost.Children.Add(_marqueeTrack);
+
             _titleViewport = new ScrollViewer
             {
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
@@ -396,8 +400,12 @@ namespace MusicPillWidget
                 Background = Brushes.Transparent,
                 Focusable = false
             };
-            _titleViewport.SizeChanged += (sender, args) => UpdateMarquee();
-            _titleViewport.Content = _marqueeTrack;
+            _titleViewport.SizeChanged += (sender, args) =>
+            {
+                _titleAlignHost.MinWidth = _titleViewport.ActualWidth;
+                UpdateMarquee();
+            };
+            _titleViewport.Content = _titleAlignHost;
 
             info.Children.Add(_titleViewport);
             Grid.SetRow(_titleViewport, 0);
