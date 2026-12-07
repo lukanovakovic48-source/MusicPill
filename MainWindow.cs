@@ -830,7 +830,7 @@ namespace MusicPillWidget
             bool expanded = _hasMedia && _modeInitialized ? _lastExpanded : _hasMedia;
             _expandedPanel.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
             _collapsedPanel.Visibility = expanded ? Visibility.Collapsed : Visibility.Visible;
-            _artworkBackgroundHost.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+            _artworkBackgroundHost.Visibility = expanded && _settings.BlurredBackground ? Visibility.Visible : Visibility.Collapsed;
             UpdateControlsVisibility();
         }
 

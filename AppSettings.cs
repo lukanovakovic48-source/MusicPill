@@ -24,6 +24,7 @@ namespace MusicPillWidget
             FontScale = 1.4;
             PillRoundness = 1.0;
             ShowArtwork = true;
+            BlurredBackground = true;
             ShowControls = true;
             AlwaysOnTop = false;
             PositionLocked = false;
@@ -44,6 +45,7 @@ namespace MusicPillWidget
         public double FontScale { get; set; }
         public double PillRoundness { get; set; }
         public bool ShowArtwork { get; set; }
+        public bool BlurredBackground { get; set; }
         public bool ShowControls { get; set; }
         public bool AlwaysOnTop { get; set; }
         public bool PositionLocked { get; set; }

@@ -123,6 +123,11 @@ namespace MusicPillWidget
                 _store.Settings.ShowArtwork = value;
                 Commit();
             });
+            AddCheck(panel, "Blurred artwork background", _store.Settings.BlurredBackground, value =>
+            {
+                _store.Settings.BlurredBackground = value;
+                Commit();
+            });
             AddCheck(panel, "Show playback controls", _store.Settings.ShowControls, value =>
             {
                 _store.Settings.ShowControls = value;
