@@ -399,7 +399,8 @@ namespace MusicPillWidget
                 CanContentScroll = false,
                 ClipToBounds = true,
                 Background = Brushes.Transparent,
-                Focusable = false
+                Focusable = false,
+                Margin = new Thickness(8, 0, 0, 0)
             };
             _titleViewport.SizeChanged += (sender, args) =>
             {
