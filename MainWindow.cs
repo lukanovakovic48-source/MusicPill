@@ -273,6 +273,8 @@ namespace MusicPillWidget
             _expandedPanel.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             _expandedPanel.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             _controlsColumn = _expandedPanel.ColumnDefinitions[2];
+            _expandedPanel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            _expandedPanel.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
             _artworkBorder = new Border
             {
@@ -308,6 +310,7 @@ namespace MusicPillWidget
             _artworkBorder.Child = _artworkHost;
             _expandedPanel.Children.Add(_artworkBorder);
             Grid.SetColumn(_artworkBorder, 0);
+            Grid.SetRowSpan(_artworkBorder, 2);
 
             var info = new Grid
             {
@@ -315,8 +318,6 @@ namespace MusicPillWidget
                 VerticalAlignment = VerticalAlignment.Center
             };
             _infoGrid = info;
-            info.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            info.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             info.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             info.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
@@ -407,15 +408,14 @@ namespace MusicPillWidget
             };
             _titleViewport.Content = _titleAlignHost;
 
-            info.Children.Add(_titleViewport);
-            Grid.SetRow(_titleViewport, 0);
             info.Children.Add(_artistText);
-            Grid.SetRow(_artistText, 1);
+            Grid.SetRow(_artistText, 0);
             info.Children.Add(statusRow);
-            Grid.SetRow(statusRow, 2);
+            Grid.SetRow(statusRow, 1);
 
             _expandedPanel.Children.Add(info);
             Grid.SetColumn(info, 1);
+            Grid.SetRow(info, 1);
 
             _controlsPanel = new Grid
             {
@@ -424,7 +424,7 @@ namespace MusicPillWidget
                 Opacity = 0,
                 IsHitTestVisible = false,
                 Background = Brushes.Transparent,
-                VerticalAlignment = VerticalAlignment.Top
+                VerticalAlignment = VerticalAlignment.Center
             };
             var controlsHost = new StackPanel
             {
@@ -445,8 +445,11 @@ namespace MusicPillWidget
             _controlsPanel.Children.Add(controlsHost);
             _expandedPanel.Children.Add(_controlsPanel);
             Grid.SetColumn(_controlsPanel, 2);
-            _infoGrid.SizeChanged += (sender, args) => PositionControlsUnderTitle();
-            _titleViewport.SizeChanged += (sender, args) => PositionControlsUnderTitle();
+            Grid.SetRow(_controlsPanel, 1);
+            _expandedPanel.Children.Add(_titleViewport);
+            Grid.SetRow(_titleViewport, 0);
+            Grid.SetColumn(_titleViewport, 1);
+            Grid.SetColumnSpan(_titleViewport, 2);
 
             _contentGrid.Children.Add(_expandedPanel);
         }
@@ -860,18 +863,6 @@ namespace MusicPillWidget
             _collapsedPanel.Visibility = expanded ? Visibility.Collapsed : Visibility.Visible;
             _artworkBackgroundHost.Visibility = expanded && _settings.BlurredBackground ? Visibility.Visible : Visibility.Collapsed;
             UpdateControlsVisibility();
-        }
-
-        private void PositionControlsUnderTitle()
-        {
-            if (_controlsPanel == null || _infoGrid == null || _titleViewport == null
-                || _infoGrid.ActualHeight <= 0 || _expandedPanel.ActualHeight <= 0)
-            {
-                return;
-            }
-            var topLeft = _infoGrid.TransformToAncestor(_expandedPanel).Transform(new Point(0, 0));
-            double y = topLeft.Y + _titleViewport.ActualHeight + 4;
-            _controlsPanel.Margin = new Thickness(4, Math.Max(0, y), 6, 0);
         }
 
         private void UpdateControlsVisibility()
