@@ -10,9 +10,11 @@ namespace MusicPillWidget
     public class SettingsWindow : Window
     {
         private static readonly Color CardBackground = Color.FromRgb(24, 24, 31);
-        private static readonly Color CardBorder = Color.FromArgb(60, 255, 255, 255);
         private static readonly Color CaptionForeground = Color.FromArgb(140, 255, 255, 255);
-        private static readonly Color AccentForeground = Color.FromRgb(94, 184, 255);
+        private static readonly Color SizeAccent = Color.FromRgb(88, 166, 255);
+        private static readonly Color AppearanceAccent = Color.FromRgb(188, 140, 255);
+        private static readonly Color DisplayAccent = Color.FromRgb(63, 185, 80);
+        private static readonly Color StartupAccent = Color.FromRgb(240, 136, 62);
 
         private static readonly (string Name, string Hex)[] AccentPresets =
         {
@@ -106,7 +108,7 @@ namespace MusicPillWidget
         {
             AddHeader(panel, "🎵", "Music Pill", "Floating track widget for your desktop");
 
-            var sizeCard = AddSection(panel, "📏", "Size");
+            var sizeCard = AddSection(panel, "📏", "Size", SizeAccent);
             _widthSlider = AddSlider(sizeCard, "↔️", "Width", "How wide the pill is", 200, 1400, _store.Settings.Width, 1,
                 value =>
                 {
@@ -128,7 +130,7 @@ namespace MusicPillWidget
                     ApplyLive();
                 });
 
-            var appearanceCard = AddSection(panel, "🎨", "Appearance");
+            var appearanceCard = AddSection(panel, "🎨", "Appearance", AppearanceAccent);
             AddSlider(appearanceCard, "🔳", "Transparency", "Opacity of the whole pill", 0.35, 1.0, _store.Settings.Opacity, 0.05,
                 value =>
                 {
@@ -188,7 +190,7 @@ namespace MusicPillWidget
                     ApplyLive();
                 });
 
-            var displayCard = AddSection(panel, "🖥️", "Display");
+            var displayCard = AddSection(panel, "🖥️", "Display", DisplayAccent);
             AddCheck(displayCard, "🎛️", "Show playback controls", "Prev / play / next buttons on hover", _store.Settings.ShowControls, value =>
             {
                 _store.Settings.ShowControls = value;
@@ -205,7 +207,7 @@ namespace MusicPillWidget
                 Commit();
             });
 
-            var startupCard = AddSection(panel, "🚀", "Startup");
+            var startupCard = AddSection(panel, "🚀", "Startup", StartupAccent);
             AddCheck(startupCard, "🪟", "Launch with Windows", "Start Music Pill at sign-in", _store.Settings.LaunchAtStartup, value =>
             {
                 _store.SetLaunchAtStartup(value);
@@ -277,32 +279,52 @@ namespace MusicPillWidget
 
         private void AddHeader(StackPanel panel, string icon, string title, string subtitle)
         {
+            var banner = new Border
+            {
+                CornerRadius = new CornerRadius(12),
+                Padding = new Thickness(16, 14, 16, 14),
+                Margin = new Thickness(0, 0, 0, 14),
+                Background = new LinearGradientBrush
+                {
+                    StartPoint = new Point(0, 0),
+                    EndPoint = new Point(1, 1),
+                    GradientStops = new GradientStopCollection
+                    {
+                        new GradientStop(Color.FromRgb(67, 56, 202), 0),
+                        new GradientStop(Color.FromRgb(14, 165, 233), 0.55),
+                        new GradientStop(Color.FromRgb(139, 92, 246), 1)
+                    }
+                }
+            };
+            var bannerPanel = new StackPanel();
             var titlePanel = new StackPanel { Orientation = Orientation.Horizontal };
-            titlePanel.Children.Add(EmojiIcon(icon, 22));
+            titlePanel.Children.Add(EmojiIcon(icon, 26));
             titlePanel.Children.Add(new TextBlock
             {
                 Text = title,
-                FontSize = 20,
-                FontWeight = FontWeights.SemiBold,
+                FontSize = 22,
+                FontWeight = FontWeights.Bold,
                 Foreground = Brushes.White,
                 VerticalAlignment = VerticalAlignment.Center
             });
-            panel.Children.Add(titlePanel);
-            panel.Children.Add(new TextBlock
+            bannerPanel.Children.Add(titlePanel);
+            bannerPanel.Children.Add(new TextBlock
             {
                 Text = subtitle,
                 FontSize = 12,
-                Foreground = new SolidColorBrush(CaptionForeground),
-                Margin = new Thickness(0, 2, 0, 14)
+                Foreground = new SolidColorBrush(Color.FromArgb(200, 255, 255, 255)),
+                Margin = new Thickness(0, 3, 0, 0)
             });
+            banner.Child = bannerPanel;
+            panel.Children.Add(banner);
         }
 
-        private StackPanel AddSection(StackPanel panel, string icon, string title)
+        private StackPanel AddSection(StackPanel panel, string icon, string title, Color accent)
         {
             var card = new Border
             {
                 Background = new SolidColorBrush(CardBackground),
-                BorderBrush = new SolidColorBrush(CardBorder),
+                BorderBrush = new SolidColorBrush(Color.FromArgb(80, accent.R, accent.G, accent.B)),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10),
                 Padding = new Thickness(14, 12, 14, 12),
@@ -314,7 +336,7 @@ namespace MusicPillWidget
             if (titleText != null)
             {
                 titleText.FontWeight = FontWeights.SemiBold;
-                titleText.Foreground = new SolidColorBrush(AccentForeground);
+                titleText.Foreground = new SolidColorBrush(accent);
                 titleText.Margin = new Thickness(0, 0, 0, 6);
             }
             card.Child = inner;
