@@ -38,6 +38,16 @@ The project uses the SDK-style C# project format. Its source files are included 
 
 When no active media session is available, the widget collapses to a small music-note pill. Start or resume media in a supported app to show track details.
 
+## Changelog
+
+- **Blurred backdrop fix** — the blurred album-art background no longer bleeds past the pill's rounded corners. The deprecated `BitmapEffect` was replaced with a GPU `BlurEffect`, and the backdrop is clipped by a host layer matching the pill's inner corner radius.
+- **Blurred background toggle** — new "Blurred artwork background" checkbox in Settings → Appearance for switching between the blurred backdrop and the normal solid background.
+- **Settings redesign** — options are now grouped into cards (Size, Appearance, Display, Startup) with plain-English descriptions, the window remembers its position and size, and changes still apply live.
+- **Pill color & backdrop intensity** — pick from preset pill tints and control the strength of the blurred background.
+- **Color UI** — each settings section has its own accent color, sliders show a colored fill and thumb, and value readouts are tinted to match.
+- **Emoji icons** — settings options now use real color emoji images (WPF on .NET Framework can't render color fonts, so monochrome glyphs were replaced with bundled Twemoji assets).
+- **Settings crash fix** — fixed a `FormatException` that prevented the Settings window from opening.
+
 ## Settings and logs
 
 The app stores its settings and error log under:
