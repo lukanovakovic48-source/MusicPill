@@ -398,7 +398,7 @@ namespace MusicPillWidget
                 ClipToBounds = true,
                 Background = Brushes.Transparent,
                 Focusable = false,
-                Margin = new Thickness(8, 0, 0, 0)
+                Margin = new Thickness(8, 1, 10, 1)
             };
             _titleViewport.SizeChanged += (sender, args) =>
             {
@@ -1181,17 +1181,23 @@ namespace MusicPillWidget
 
         private void UpdateBackgroundClip()
         {
-            if (_artworkBackgroundHost == null || _artworkBackgroundHost.ActualWidth <= 0 || _artworkBackgroundHost.ActualHeight <= 0)
-            {
-                return;
-            }
             double radius = _pill != null
                 ? Math.Max(0, _pill.CornerRadius.TopLeft - _pill.BorderThickness.Left)
                 : 0;
-            var clip = new RectangleGeometry(
-                new Rect(0, 0, _artworkBackgroundHost.ActualWidth, _artworkBackgroundHost.ActualHeight), radius, radius);
-            clip.Freeze();
-            _artworkBackgroundHost.Clip = clip;
+            if (_artworkBackgroundHost != null && _artworkBackgroundHost.ActualWidth > 0 && _artworkBackgroundHost.ActualHeight > 0)
+            {
+                var clip = new RectangleGeometry(
+                    new Rect(0, 0, _artworkBackgroundHost.ActualWidth, _artworkBackgroundHost.ActualHeight), radius, radius);
+                clip.Freeze();
+                _artworkBackgroundHost.Clip = clip;
+            }
+            if (_contentGrid != null && _contentGrid.ActualWidth > 0 && _contentGrid.ActualHeight > 0)
+            {
+                var contentClip = new RectangleGeometry(
+                    new Rect(0, 0, _contentGrid.ActualWidth, _contentGrid.ActualHeight), radius, radius);
+                contentClip.Freeze();
+                _contentGrid.Clip = contentClip;
+            }
         }
 
         private void UpdateArtworkClip()
