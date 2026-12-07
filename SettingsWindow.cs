@@ -104,10 +104,10 @@ namespace MusicPillWidget
 
         private void BuildUi(StackPanel panel)
         {
-            AddHeader(panel, "Music Pill", "Floating track widget for your desktop");
+            AddHeader(panel, "🎵", "Music Pill", "Floating track widget for your desktop");
 
-            var sizeCard = AddSection(panel, "Size");
-            _widthSlider = AddSlider(sizeCard, "Width", "How wide the pill is", 200, 1400, _store.Settings.Width, 1,
+            var sizeCard = AddSection(panel, "📏", "Size");
+            _widthSlider = AddSlider(sizeCard, "↔️", "Width", "How wide the pill is", 200, 1400, _store.Settings.Width, 1,
                 value =>
                 {
                     _store.Settings.Width = value;
@@ -117,7 +117,7 @@ namespace MusicPillWidget
                     }
                     ApplyLive();
                 });
-            _heightSlider = AddSlider(sizeCard, "Height", "How tall the pill is", 64, 180, _store.Settings.Height, 1,
+            _heightSlider = AddSlider(sizeCard, "↕️", "Height", "How tall the pill is", 64, 180, _store.Settings.Height, 1,
                 value =>
                 {
                     _store.Settings.Height = value;
@@ -128,91 +128,91 @@ namespace MusicPillWidget
                     ApplyLive();
                 });
 
-            var appearanceCard = AddSection(panel, "Appearance");
-            AddSlider(appearanceCard, "Transparency", "Opacity of the whole pill", 0.35, 1.0, _store.Settings.Opacity, 0.05,
+            var appearanceCard = AddSection(panel, "🎨", "Appearance");
+            AddSlider(appearanceCard, "🔳", "Transparency", "Opacity of the whole pill", 0.35, 1.0, _store.Settings.Opacity, 0.05,
                 value =>
                 {
                     _store.Settings.Opacity = value;
                     ApplyLive();
                 }, "P0");
-            AddSwatches(appearanceCard, "Pill color", "Background tint of the pill");
-            AddSlider(appearanceCard, "Artwork size", "Album art thumbnail scale", 0.6, 1.2, _store.Settings.ArtworkScale, 0.05,
+            AddSwatches(appearanceCard, "🎨", "Pill color", "Background tint of the pill");
+            AddSlider(appearanceCard, "📐", "Artwork size", "Album art thumbnail scale", 0.6, 1.2, _store.Settings.ArtworkScale, 0.05,
                 value =>
                 {
                     _store.Settings.ArtworkScale = value;
                     ApplyLive();
                 });
-            AddCheck(appearanceCard, "Rounded artwork", "Round the corners of the album art", _store.Settings.ArtworkRounded, value =>
+            AddCheck(appearanceCard, "🔘", "Rounded artwork", "Round the corners of the album art", _store.Settings.ArtworkRounded, value =>
             {
                 _store.Settings.ArtworkRounded = value;
                 Commit();
             });
-            AddSlider(appearanceCard, "Artwork roundness", "How rounded the art corners are", 0.0, 0.5, _store.Settings.ArtworkRoundness, 0.02,
+            AddSlider(appearanceCard, "🟣", "Artwork roundness", "How rounded the art corners are", 0.0, 0.5, _store.Settings.ArtworkRoundness, 0.02,
                 value =>
                 {
                     _store.Settings.ArtworkRoundness = value;
                     ApplyLive();
                 });
-            AddCheck(appearanceCard, "Blurred artwork background", "Fill the pill with a blurred copy of the cover art", _store.Settings.BlurredBackground, value =>
+            AddCheck(appearanceCard, "🌫️", "Blurred artwork background", "Fill the pill with a blurred copy of the cover art", _store.Settings.BlurredBackground, value =>
             {
                 _store.Settings.BlurredBackground = value;
                 Commit();
             });
-            AddSlider(appearanceCard, "Backdrop intensity", "Strength of the blurred background", 0.05, 0.6, _store.Settings.BackdropOpacity, 0.05,
+            AddSlider(appearanceCard, "🎚️", "Backdrop intensity", "Strength of the blurred background", 0.05, 0.6, _store.Settings.BackdropOpacity, 0.05,
                 value =>
                 {
                     _store.Settings.BackdropOpacity = value;
                     ApplyLive();
                 }, "P0");
-            AddCheck(appearanceCard, "Show album artwork", "Show the cover art thumbnail", _store.Settings.ShowArtwork, value =>
+            AddCheck(appearanceCard, "🖼️", "Show album artwork", "Show the cover art thumbnail", _store.Settings.ShowArtwork, value =>
             {
                 _store.Settings.ShowArtwork = value;
                 Commit();
             });
-            AddSlider(appearanceCard, "Text/icon offset", "Nudge text and art horizontally", -15, 35, _store.Settings.ContentOffsetX, 1,
+            AddSlider(appearanceCard, "🎯", "Text/icon offset", "Nudge text and art horizontally", -15, 35, _store.Settings.ContentOffsetX, 1,
                 value =>
                 {
                     _store.Settings.ContentOffsetX = value;
                     ApplyLive();
                 });
-            AddSlider(appearanceCard, "Font scale", "Size of track text", 0.8, 1.4, _store.Settings.FontScale, 0.05,
+            AddSlider(appearanceCard, "🔠", "Font scale", "Size of track text", 0.8, 1.4, _store.Settings.FontScale, 0.05,
                 value =>
                 {
                     _store.Settings.FontScale = value;
                     ApplyLive();
                 });
-            AddSlider(appearanceCard, "Pill roundness", "Roundness of the pill itself", 0.0, 1.0, _store.Settings.PillRoundness, 0.02,
+            AddSlider(appearanceCard, "💊", "Pill roundness", "Roundness of the pill itself", 0.0, 1.0, _store.Settings.PillRoundness, 0.02,
                 value =>
                 {
                     _store.Settings.PillRoundness = value;
                     ApplyLive();
                 });
 
-            var displayCard = AddSection(panel, "Display");
-            AddCheck(displayCard, "Show playback controls", "Prev / play / next buttons on hover", _store.Settings.ShowControls, value =>
+            var displayCard = AddSection(panel, "🖥️", "Display");
+            AddCheck(displayCard, "🎛️", "Show playback controls", "Prev / play / next buttons on hover", _store.Settings.ShowControls, value =>
             {
                 _store.Settings.ShowControls = value;
                 Commit();
             });
-            AddCheck(displayCard, "Always on top", "Keep the pill above other windows", _store.Settings.AlwaysOnTop, value =>
+            AddCheck(displayCard, "📌", "Always on top", "Keep the pill above other windows", _store.Settings.AlwaysOnTop, value =>
             {
                 _store.Settings.AlwaysOnTop = value;
                 Commit();
             });
-            AddCheck(displayCard, "Lock position and size", "Prevent dragging and resizing", _store.Settings.PositionLocked, value =>
+            AddCheck(displayCard, "🔒", "Lock position and size", "Prevent dragging and resizing", _store.Settings.PositionLocked, value =>
             {
                 _store.Settings.PositionLocked = value;
                 Commit();
             });
 
-            var startupCard = AddSection(panel, "Startup");
-            AddCheck(startupCard, "Launch with Windows", "Start Music Pill at sign-in", _store.Settings.LaunchAtStartup, value =>
+            var startupCard = AddSection(panel, "🚀", "Startup");
+            AddCheck(startupCard, "🪟", "Launch with Windows", "Start Music Pill at sign-in", _store.Settings.LaunchAtStartup, value =>
             {
                 _store.SetLaunchAtStartup(value);
             });
 
             var footer = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
-            var reset = MakeButton("Reset position and size", false);
+            var reset = MakeButton("↺ Reset position and size", false);
             reset.Click += (sender, args) =>
             {
                 _owner.ResetLayout();
@@ -227,7 +227,7 @@ namespace MusicPillWidget
                     _isSyncing = false;
                 }
             };
-            var close = MakeButton("Done", true);
+            var close = MakeButton("✓ Done", true);
             close.Margin = new Thickness(8, 0, 0, 0);
             close.Click += (sender, args) => Close();
             footer.Children.Add(reset);
@@ -255,15 +255,39 @@ namespace MusicPillWidget
             _store.NotifyChanged();
         }
 
-        private void AddHeader(StackPanel panel, string title, string subtitle)
+        private static TextBlock EmojiIcon(string emoji, double size = 14)
         {
-            panel.Children.Add(new TextBlock
+            return new TextBlock
+            {
+                Text = emoji,
+                FontFamily = new FontFamily("Segoe UI Emoji"),
+                FontSize = size,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 7, 0)
+            };
+        }
+
+        private static UIElement IconLabel(string icon, string text, double fontSize = 13)
+        {
+            var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            panel.Children.Add(EmojiIcon(icon));
+            panel.Children.Add(new TextBlock { Text = text, FontSize = fontSize, VerticalAlignment = VerticalAlignment.Center });
+            return panel;
+        }
+
+        private void AddHeader(StackPanel panel, string icon, string title, string subtitle)
+        {
+            var titlePanel = new StackPanel { Orientation = Orientation.Horizontal };
+            titlePanel.Children.Add(EmojiIcon(icon, 22));
+            titlePanel.Children.Add(new TextBlock
             {
                 Text = title,
                 FontSize = 20,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = Brushes.White
+                Foreground = Brushes.White,
+                VerticalAlignment = VerticalAlignment.Center
             });
+            panel.Children.Add(titlePanel);
             panel.Children.Add(new TextBlock
             {
                 Text = subtitle,
@@ -273,7 +297,7 @@ namespace MusicPillWidget
             });
         }
 
-        private StackPanel AddSection(StackPanel panel, string title)
+        private StackPanel AddSection(StackPanel panel, string icon, string title)
         {
             var card = new Border
             {
@@ -285,14 +309,14 @@ namespace MusicPillWidget
                 Margin = new Thickness(0, 0, 0, 12)
             };
             var inner = new StackPanel();
-            inner.Children.Add(new TextBlock
+            inner.Children.Add(IconLabel(icon, title, 12));
+            var titleText = inner.Children[inner.Children.Count - 1] as TextBlock;
+            if (titleText != null)
             {
-                Text = title,
-                FontSize = 12,
-                FontWeight = FontWeights.SemiBold,
-                Foreground = new SolidColorBrush(AccentForeground),
-                Margin = new Thickness(0, 0, 0, 6)
-            });
+                titleText.FontWeight = FontWeights.SemiBold;
+                titleText.Foreground = new SolidColorBrush(AccentForeground);
+                titleText.Margin = new Thickness(0, 0, 0, 6);
+            }
             card.Child = inner;
             panel.Children.Add(card);
             return inner;
@@ -314,15 +338,10 @@ namespace MusicPillWidget
             });
         }
 
-        private Slider AddSlider(StackPanel panel, string label, string description, double min, double max, double value, double tick, Action<double> onChanged, string format = "0.##")
+        private Slider AddSlider(StackPanel panel, string icon, string label, string description, double min, double max, double value, double tick, Action<double> onChanged, string format = "0.##")
         {
             var header = new DockPanel { Margin = new Thickness(0, 4, 0, 0) };
-            var name = new TextBlock
-            {
-                Text = label,
-                FontSize = 13,
-                VerticalAlignment = VerticalAlignment.Center
-            };
+            var name = IconLabel(icon, label);
             DockPanel.SetDock(name, Dock.Left);
             header.Children.Add(name);
             var valueText = new TextBlock
@@ -330,7 +349,8 @@ namespace MusicPillWidget
                 Text = value.ToString(format),
                 FontSize = 12,
                 Foreground = new SolidColorBrush(CaptionForeground),
-                HorizontalAlignment = HorizontalAlignment.Right
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center
             };
             header.Children.Add(valueText);
             panel.Children.Add(header);
@@ -354,11 +374,11 @@ namespace MusicPillWidget
             return slider;
         }
 
-        private void AddCheck(StackPanel panel, string label, string description, bool value, Action<bool> onChanged)
+        private void AddCheck(StackPanel panel, string icon, string label, string description, bool value, Action<bool> onChanged)
         {
             var check = new CheckBox
             {
-                Content = label,
+                Content = IconLabel(icon, label),
                 IsChecked = value,
                 FontSize = 13,
                 Foreground = Brushes.White,
@@ -370,14 +390,9 @@ namespace MusicPillWidget
             AddCaption(panel, description);
         }
 
-        private void AddSwatches(StackPanel panel, string label, string description)
+        private void AddSwatches(StackPanel panel, string icon, string label, string description)
         {
-            panel.Children.Add(new TextBlock
-            {
-                Text = label,
-                FontSize = 13,
-                Margin = new Thickness(0, 4, 0, 0)
-            });
+            panel.Children.Add(IconLabel(icon, label));
             AddCaption(panel, description);
             _swatchPanel = new WrapPanel { Margin = new Thickness(0, 0, 0, 10) };
             foreach (var preset in AccentPresets)
